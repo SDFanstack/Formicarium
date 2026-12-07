@@ -1,0 +1,66 @@
+/* diseño de un solo tema: instrumento de laboratorio oscuro */
+:root{color-scheme:dark;--bg:#1d221c;--panel:rgba(38,45,36,.96);--line:#48553f;--ink:#ece8d8;--mut:#a9ae98;--acc:#b9d17a;--warn:#e3a24b}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font:14px/1.45 system-ui,-apple-system,Segoe UI,sans-serif}
+body{display:flex;flex-direction:column;height:100%;overflow:hidden}
+header{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;justify-content:space-between;padding:8px 14px;border-bottom:1px solid var(--line)}
+.brand b{letter-spacing:.16em;color:var(--acc);margin-right:10px}.brand span,.clock small{color:var(--mut)}.clock{font-variant-numeric:tabular-nums}.clock small{margin-left:8px}
+button,select,input[type=text],input[type=number]{font:inherit;color:var(--ink);background:#323b2f;border:1px solid var(--line);border-radius:6px;padding:5px 10px}
+button{cursor:pointer}button:hover{border-color:var(--acc)}button.on{background:var(--acc);color:#1d221c;border-color:var(--acc)}
+.speed{display:flex;gap:4px}
+#hud{display:flex;gap:6px;overflow-x:auto;padding:6px 14px;flex:none}
+.chip{flex:none;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:3px 12px;min-width:78px}
+.chip small{display:block;color:var(--mut);font-size:11px}.chip b{font-variant-numeric:tabular-nums;font-size:16px}
+nav{display:flex;gap:2px;overflow-x:auto;padding:0 14px 6px;flex:none}nav button{flex:none;background:transparent}nav button.on{background:var(--acc)}
+main{position:relative;flex:1;min-height:0}#stage{position:absolute;inset:0;touch-action:none}
+#tools{position:absolute;left:10px;bottom:10px;display:flex;gap:6px;align-items:center;background:var(--panel);padding:5px 8px;border-radius:8px}
+#panel{position:absolute;top:0;right:0;bottom:0;width:min(440px,100%);overflow-y:auto;background:var(--panel);border-left:1px solid var(--line);padding:14px 16px 40px}
+#card{position:absolute;left:10px;top:10px;width:270px;max-height:70%;overflow:auto;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+h2{font-size:17px;margin:0 0 10px}h3{font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--acc);margin:18px 0 6px}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}td,th{text-align:left;padding:3px 6px 3px 0;border-bottom:1px solid #3a4434;vertical-align:top}th{color:var(--mut);font-weight:500}
+tr[data-id]{cursor:pointer}tr[data-id]:hover{background:#39432f}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:6px}.grid button{text-align:left}.grid small{display:block;color:var(--mut)}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:6px 0}
+label.slider{display:grid;grid-template-columns:1fr 62px;gap:0 8px;margin:8px 0}label.slider input{width:100%;grid-column:1}
+.bar{height:6px;background:#161a14;border-radius:3px;min-width:60px;overflow:hidden}.bar i{display:block;height:100%;background:var(--acc)}
+.mut{color:var(--mut);font-size:12.5px}.warn{color:var(--warn)}a{color:var(--acc)}
+.chart{height:170px;margin-bottom:6px}
+#toast{position:fixed;right:12px;bottom:12px;display:flex;flex-direction:column;gap:6px;z-index:30;max-width:min(360px,90vw);pointer-events:none}
+#toast div{background:#10140f;border:1px solid var(--line);border-left:3px solid var(--acc);padding:7px 11px;border-radius:6px}
+#modal{position:fixed;inset:0;z-index:20;background:rgba(12,15,11,.86);display:flex;overflow:auto;padding:16px}#modal[hidden],#panel[hidden],#card[hidden]{display:none}
+#modal>div{margin:auto;width:min(560px,100%);background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:20px}
+@media(max-width:700px){#panel{top:38%;width:100%;border-left:0;border-top:1px solid var(--line)}#card{width:220px;max-height:45%}header{font-size:13px}}
+
+#cam{position:absolute;inset:0;pointer-events:none;font:11px ui-monospace,Menlo,Consolas,monospace;color:#a8efe0;text-shadow:0 1px 3px #000}
+#cam .c{position:absolute;width:18px;height:18px;border:0 solid #58e0c8aa}
+#cam .tl{left:10px;top:10px;border-width:1px 0 0 1px}#cam .tr{right:10px;top:10px;border-width:1px 1px 0 0}
+#cam .bl{left:10px;bottom:10px;border-width:0 0 1px 1px}#cam .br{right:10px;bottom:10px;border-width:0 1px 1px 0}
+#camtop{position:absolute;left:34px;top:14px;white-space:pre;line-height:1.5;opacity:.9}
+#scale{position:absolute;right:34px;bottom:16px;text-align:right}
+#bar{display:block;height:6px;border:1px solid #a8efe0;border-top:0;margin-left:auto}#barl{display:block;font-weight:400;margin-top:2px}
+#tools label{font-size:12px;display:flex;gap:4px;align-items:center}
+
+/* Colonias, terrario, amenazas */
+#mode{font:11px ui-monospace,Menlo,monospace;color:#58e0c8;padding:0 8px;align-self:center}
+#colsel{margin-left:10px;max-width:180px;background:#1b2420;color:inherit;border:1px solid #3a4a42;border-radius:6px;padding:2px 4px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:6px;margin:8px 0}
+.grid button{display:flex;flex-direction:column;align-items:flex-start;text-align:left}
+.grid button small{opacity:.65;font-size:10px;margin-top:2px}
+.hab{padding:8px;margin:6px 0;border:1px solid #2f3d36;border-radius:8px}
+.warn{color:#e9b25a}
+.story{padding-left:16px;margin:4px 0;font-size:12px}
+.story small{opacity:.6;display:block}
+#cardedit input[type=text],#cardedit input:not([type]){flex:1;min-width:0}
+#clist tr.sel td{background:rgba(88,224,200,.08)}
+#clist button{margin-left:4px}
+
+/* Móvil: el formulario no debe ensancharse más que la pantalla */
+#modal{box-sizing:border-box;width:100%;max-width:100vw}
+#modal>div{box-sizing:border-box;min-width:0;max-width:100%}
+#modal label{display:flex;flex-wrap:wrap;align-items:center;gap:6px;max-width:100%;min-width:0}
+#modal select,#modal input[type=text]{max-width:100%;min-width:0;flex:1 1 180px}
+#modal .row{min-width:0}
+#tools{flex-wrap:wrap;right:10px;max-width:calc(100% - 20px);box-sizing:border-box;row-gap:4px}
+#mode{flex:1 0 100%;order:-1;padding:0 2px 2px}
+main{overflow:hidden}
+@media(max-width:700px){#tools button{padding:5px 8px;font-size:12px}}
