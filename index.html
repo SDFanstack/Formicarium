@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FORMICARIUM</title>
+</head>
+<body>
+<header>
+  <div class="brand"><b>FORMICARIUM</b><span id="colony">—</span><select id="colsel" hidden aria-label="Colonia activa"></select></div>
+  <div class="clock"><span id="date">—</span><small id="age"></small></div>
+  <div class="speed" role="group" aria-label="Velocidad">
+    <button data-pause>⏸</button><button data-speed="1">x1</button><button data-speed="2">x2</button><button data-speed="5">x5</button><button data-speed="10">x10</button><button data-speed="30">x30</button><button data-speed="100">x100</button><button data-speed="300">x300</button>
+  </div>
+</header>
+<div id="hud"></div>
+<nav id="nav"></nav>
+<main>
+  <div id="stage"></div>
+  <div id="tools"><button id="tsel" class="on" title="Seleccionar individuos">Seleccionar</button><button id="tpin" title="Pinzas: coge y mueve alimento, obreras, crías e intrusos">Pinzas</button><button id="tfoto" title="Fotografía de la vista actual">Foto</button><span id="mode" hidden></span><button id="zin" title="Acercar">＋</button><button id="zout" title="Alejar">－</button><button id="zfit">Ver todo</button><label><input type="checkbox" id="trails"> Feromonas</label><label><input type="checkbox" id="labels" checked> Etiquetas</label><label title="Luz de lámpara, viñeteado y reflejos. Desactívalo si va lento."><input type="checkbox" id="fx" checked> Efectos de luz</label></div>
+  <div id="cam" aria-hidden="true"><i class="c tl"></i><i class="c tr"></i><i class="c bl"></i><i class="c br"></i><div id="camtop"></div><div id="scale"><span id="bar"></span><b id="barl"></b></div></div>
+  <div id="card" hidden></div>
+  <aside id="panel" hidden></aside>
+</main>
+<div id="toast"></div>
+<div id="modal" hidden></div>
+<script type="module" src="/src/ui/main.ts"></script>
+</body>
+</html>

@@ -1,0 +1,5 @@
+node_modules/
+dist/
+artifact.py
+*.log
+.DS_Store
